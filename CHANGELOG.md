@@ -2,13 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.9.2 - 2026-12-29
+
+### What's Changed
+
+- perf: the daily `page-visits:aggregate-and-prune` schedule is now registered only when the scheduler is used, so web requests no longer build it on boot. No upgrade steps.
+
+**Full Changelog**: https://github.com/jeffersongoncalves/laravel-page-visits/compare/1.9.1...1.9.2
+
 ## 1.8.0 - 2026-11-04
 
 ### What's new
 
-- `PageVisit::farmUserAgentHashes($from, $to, ?$connection = null)`: user_agent_hash values seen from more than `farm_ua_ip_threshold` distinct IPs in [$from, $to). Empty when the threshold is off. Fractional bounds are rounded up to whole seconds.
+- `PageVisit::farmUserAgentHashes($from, $to, ?$connection = null)`: user_agent_hash values seen from more than `farm_ua_ip_threshold` distinct IPs in \[$from, $to). Empty when the threshold is off. Fractional bounds are rounded up to whole seconds.
 - `PageVisit::query()->excludingFarms($from, $to)` scope: drops farm user agents, keeps rows with a null hash, and runs the lookup on the builder's connection.
-- `page-visits:aggregate-and-prune` uses the shared lookup and aggregates over a half-open [day start, next day start) range.
+- `page-visits:aggregate-and-prune` uses the shared lookup and aggregates over a half-open \[day start, next day start) range.
 
 Consumers (dashboards, trending lists) can now use these instead of copying the crawler-farm query. Closes #25 (#26).
 
@@ -153,4 +161,4 @@ Initial release.
 Built on jeffersongoncalves/laravel-visitor-fingerprint 1.0.0 for every
 fingerprinting primitive.
 
-## [Unreleased]
+## \[Unreleased\]
