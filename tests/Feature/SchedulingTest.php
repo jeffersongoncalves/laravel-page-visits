@@ -13,6 +13,10 @@ it('self-schedules aggregate-and-prune daily by default', function () {
         ->and($event->expression)->toBe('30 2 * * *');
 });
 
+it('does not build the scheduler while booting', function () {
+    expect(app()->resolved(Schedule::class))->toBeFalse();
+});
+
 it('does not schedule it when disabled via env', function () {
     putenv('PAGE_VISITS_SCHEDULE_AGGREGATE_AND_PRUNE=false');
     $_ENV['PAGE_VISITS_SCHEDULE_AGGREGATE_AND_PRUNE'] = 'false';

@@ -45,14 +45,16 @@ class LaravelPageVisitsServiceProvider extends PackageServiceProvider
             $kernel->appendMiddlewareToGroup('web', TrackPageVisit::class);
         }
 
-        $this->app->booted(function (): void {
+        // Only once something resolves the scheduler: building it here would
+        // cost every web request, which never uses it.
+        $this->app->booted(fn () => $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             if (! config('page-visits.scheduling.aggregate_and_prune.enabled', true)) {
                 return;
             }
 
-            $this->app->make(Schedule::class)
+            $schedule
                 ->command(AggregateAndPruneCommand::class)
                 ->dailyAt(config('page-visits.scheduling.aggregate_and_prune.time', '02:30'));
-        });
+        }));
     }
 }
